@@ -14,6 +14,7 @@ import {
   SnapshotListenOptions,
   WhereFilterOp,
   WriteBatch,
+  clearIndexedDbPersistence,
   collection,
   deleteDoc,
   disableNetwork,
@@ -34,6 +35,7 @@ import {
   setDoc,
   startAfter,
   startAt,
+  terminate,
   updateDoc,
   where,
   writeBatch,
@@ -66,6 +68,15 @@ export class WrappedFirestore {
   /** Re-establishes the backend connection with brand new streams. */
   public async enableNetwork(): Promise<void> {
     await enableNetwork(this.firestore);
+  }
+
+  /**
+   * Shuts this instance down for good and deletes its offline cache, along
+   * with any writes not yet sent. Only a page reload brings Firestore back.
+   */
+  public async clearCache(): Promise<void> {
+    await terminate(this.firestore);
+    await clearIndexedDbPersistence(this.firestore);
   }
 }
 

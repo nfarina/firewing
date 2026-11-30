@@ -83,6 +83,7 @@ export class MockFirestore<
 
   /** There's no backend connection to cycle, so these are no-ops. */
   public async disableNetwork(): Promise<void> {}
+  public async clearCache(): Promise<void> {}
   public async enableNetwork(): Promise<void> {}
 
   /**
